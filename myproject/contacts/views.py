@@ -70,5 +70,25 @@ def contact_detail_view(request, pk):
         <p><strong>Phone:</strong> {contact.phone_number or 'N/A'}</p>
         <p><strong>Address:</strong> {contact.address or 'N/A'}</p>
         <hr>
+        <a href="/contact/{contact.id}/delete/"><button style="color:red;">Delete</button></a>
+        <br><br>
         <a href="/list/">Back to List</a>
+    """)
+
+def contact_delete_view(request, pk):
+    contact = get_object_or_404(Contact, pk=pk)
+    if request.method == 'POST':
+        contact.delete()
+        return redirect('/list/')
+    
+    return HttpResponse(f"""
+        <h1>Delete Contact</h1>
+        {get_nav()}
+        <p>Are you sure you want to delete <strong>{contact.first_name} {contact.last_name}</strong>?</p>
+        <form method="post">
+            <input type="hidden" name="csrfmiddlewaretoken" value="{get_token(request)}">
+            <button type="submit" style="color:red;">Yes, Delete</button>
+        </form>
+        <br>
+        <a href="/contact/{contact.id}/">No, Cancel</a>
     """)
