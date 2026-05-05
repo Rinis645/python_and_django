@@ -1,7 +1,14 @@
 from django.urls import path
-from .views import test_view
+from .views import (
+    home_view, 
+    add_contact_view, 
+    list_contacts_view, 
+    contact_detail_view
+)
 
 urlpatterns = [
-    path('', test_view, name='home'),
-    path('test/', test_view, name='test_tab'),
+    path('', home_view, name='home'),
+    path('add-contact/', add_contact_view, name='add_contact'),
+    path('list/', list_contacts_view, name='list_contacts'),
+    path('contact/<int:pk>/', contact_detail_view, name='contact_detail'),
 ]
