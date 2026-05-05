@@ -1,3 +1,4 @@
-from django.shortcuts import render
+from django.http import HttpResponse
 
-# Create your views here.
+def test_view(request):
+    return HttpResponse("<h1>Test Tab</h1><p>This is a custom page for your contacts project!</p>")
