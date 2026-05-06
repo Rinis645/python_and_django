@@ -1,0 +1,32 @@
+{% extends 'contacts/base.html' %}
+
+{% block title %}Delete Contact - VibeContacts{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card border-0 p-4 p-md-5 text-center">
+            <div class="text-danger mb-4">
+                <i class="fas fa-exclamation-triangle fa-4x"></i>
+            </div>
+            <h2 class="fw-bold mb-3">Are you sure?</h2>
+            <p class="text-muted mb-4 fs-5">
+                You are about to delete <strong>{{ contact.first_name }} {{ contact.last_name }}</strong>. 
+                This action cannot be undone.
+            </p>
+            
+            <form method="post">
+                {% csrf_token %}
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-danger btn-lg">
+                        <i class="fas fa-trash-alt me-2"></i>Permanently Delete
+                    </button>
+                    <a href="{% url 'contact_detail' contact.pk %}" class="btn btn-outline-dark btn-lg">
+                        Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

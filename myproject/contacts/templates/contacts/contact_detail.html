@@ -1,0 +1,75 @@
+{% extends 'contacts/base.html' %}
+
+{% block title %}{{ contact.first_name }} {{ contact.last_name }} - VibeContacts{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card border-0 overflow-hidden">
+            <div class="bg-primary p-5 text-center text-white">
+                <div class="avatar-lg rounded-circle bg-white text-primary d-inline-flex align-items-center justify-content-center mb-3 shadow" style="width: 100px; height: 100px;">
+                    <span class="display-4 fw-bold">{{ contact.first_name.0 }}{{ contact.last_name.0 }}</span>
+                </div>
+                <h1 class="display-6 fw-bold mb-0">{{ contact.first_name }} {{ contact.last_name }}</h1>
+                <p class="opacity-75 mb-0">Contact details</p>
+            </div>
+            <div class="card-body p-4 p-md-5">
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-center mb-4">
+                            <div class="icon-box bg-light text-primary rounded-3 p-3 me-3">
+                                <i class="fas fa-envelope fa-lg"></i>
+                            </div>
+                            <div>
+                                <small class="text-uppercase text-muted fw-bold d-block">Email Address</small>
+                                <span class="fs-5">{{ contact.email }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-center mb-4">
+                            <div class="icon-box bg-light text-primary rounded-3 p-3 me-3">
+                                <i class="fas fa-phone fa-lg"></i>
+                            </div>
+                            <div>
+                                <small class="text-uppercase text-muted fw-bold d-block">Phone Number</small>
+                                <span class="fs-5">{{ contact.phone_number|default:"Not provided" }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="d-flex align-items-start mb-4">
+                            <div class="icon-box bg-light text-primary rounded-3 p-3 me-3">
+                                <i class="fas fa-map-marker-alt fa-lg"></i>
+                            </div>
+                            <div>
+                                <small class="text-uppercase text-muted fw-bold d-block">Address</small>
+                                <span class="fs-5">{{ contact.address|linebreaksbr|default:"No address listed" }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="my-4 opacity-10">
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <small class="text-muted">Created: {{ contact.created_at|date:"M d, Y" }}</small>
+                    <div class="btn-group">
+                        <a href="{% url 'contact_edit' contact.pk %}" class="btn btn-dark px-4">
+                            <i class="fas fa-edit me-2"></i>Edit
+                        </a>
+                        <a href="{% url 'contact_delete' contact.pk %}" class="btn btn-outline-danger px-4">
+                            <i class="fas fa-trash me-2"></i>Delete
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-4">
+            <a href="{% url 'list_contacts' %}" class="btn btn-link text-muted">
+                <i class="fas fa-arrow-left me-2"></i>Back to Directory
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
